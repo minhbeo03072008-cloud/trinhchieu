@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc Mừng 8/3 💖</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family: Arial, sans-serif;
+background: linear-gradient(-45deg,#ff4da6,#ff1a75,#ff80bf,#ff3399);
+background-size:400% 400%;
+animation:bg 8s infinite alternate;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+position:relative;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+100%{background-position:100% 50%}
+}
+
+/* ÁNH SÁNG */
+.light-sweep{
+position:fixed;
+top:0;
+left:-50%;
+width:50%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.35),transparent);
+transform:skewX(-20deg);
+animation:sweep 6s infinite;
+pointer-events:none;
+z-index:1;
+}
+@keyframes sweep{
+0%{left:-50%}
+100%{left:150%}
+}
+
+/* HOA NỀN */
+.flower-bg{
+position:absolute;
+font-size:30px;
+opacity:0.7;
+animation:floatFlower 5s ease-in-out infinite alternate;
+pointer-events:none;
+filter: drop-shadow(0 0 6px #ff99cc);
+z-index:2;
+}
+
+@keyframes floatFlower{
+from{transform:translateY(0px) rotate(0deg);}
+to{transform:translateY(-25px) rotate(20deg);}
+}
+
+/* HOA RƠI */
+.falling-flower{
+position:absolute;
+top:-50px;
+opacity:0.9;
+animation:fall linear forwards;
+z-index:10;
+pointer-events:none;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+/* TITLE */
+.title{
+position:absolute;
+top:50px;
+font-size:34px;
+font-weight:bold;
+animation:glow 1.5s infinite alternate;
+z-index:5;
+}
+@keyframes glow{
+from{text-shadow:0 0 10px #fff,0 0 20px #ff99cc}
+to{text-shadow:0 0 30px #fff,0 0 60px #ff00aa}
+}
+
+/* SIGNATURE */
+.signature{
+position:absolute;
+bottom:30px;
+font-size:18px;
+letter-spacing:3px;
+opacity:0.9;
+animation:softGlow 2s infinite alternate;
+z-index:5;
+}
+
+@keyframes softGlow{
+from{text-shadow:0 0 5px #fff;}
+to{text-shadow:0 0 20px #fff,0 0 40px #ff66cc;}
+}
+
+/* HEART BUTTON */
+.heart-btn{
+font-size:90px;
+cursor:pointer;
+animation:beat 1s infinite;
+z-index:5;
+}
+@keyframes beat{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+/* VIDEO BOX */
+#videoBox{
+display:none;
+width:100%;
+justify-content:center;
+align-items:center;
+gap:120px;
+position:relative;
+z-index:4;
+}
+
+/* VIDEO + IFRAME */
+video, iframe{
+width:50vw;
+max-width:750px;
+height:420px;
+border-radius:20px;
+box-shadow:0 0 30px #ff66cc,0 0 60px #ff1a8c;
+border:none;
+}
+
+/* ẢNH 2 BÊN */
+.side-gallery{
+width:260px;
+height:420px;
+overflow:hidden;
+border-radius:20px;
+display:none;
+box-shadow:0 0 20px #ff66cc,0 0 40px #ff1a8c;
+}
+
+.side-gallery img{
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:1;
+transition:opacity 0.8s ease;
+}
+
+.fade-out{ opacity:0; }
+
+/* 4 CHỮ */
+.video-wrapper{
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.message{
+position:absolute;
+font-size:22px;
+font-weight:bold;
+white-space:nowrap;
+animation:textGlow 2s infinite alternate;
+}
+
+.msg1{ top:-80px; left:-280px; }
+.msg2{ top:-80px; right:-280px; }
+.msg3{ bottom:-80px; left:-280px; }
+.msg4{ bottom:-80px; right:-280px; }
+
+@keyframes textGlow{
+from{text-shadow:0 0 5px white,0 0 10px pink;}
+to{text-shadow:0 0 25px white,0 0 45px #ff00aa;}
+}
+
+/* TIM BAY */
+.heart{
+position:absolute;
+bottom:0;
+animation:float 4s linear forwards;
+z-index:12;
+pointer-events:none;
+}
+@keyframes float{
+to{transform:translateY(-100vh);opacity:0;}
+}
+
+/* PHÁO HOA */
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+z-index:12;
+}
+@keyframes explode{
+to{transform:translate(var(--x),var(--y));opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="light-sweep"></div>
+
+<script>
+const bgFlowers=["🌸","🌷","🌺","🌼"];
+for(let i=0;i<45;i++){
+let f=document.createElement("div");
+f.className="flower-bg";
+f.innerHTML=bgFlowers[Math.floor(Math.random()*bgFlowers.length)];
+f.style.top=Math.random()*100+"%";
+f.style.left=Math.random()*100+"%";
+document.body.appendChild(f);
+}
+</script>
+
+<div class="title">✨ Chúc Mừng Ngày Quốc Tế Phụ Nữ 8/3 ✨</div>
+
+<div class="heart-btn" onclick="showVideo()">💖</div>
+
+<div id="videoBox">
+
+<div class="side-gallery">
+<img id="leftImg" src="images/1.jpg">
+</div>
+
+<div class="video-wrapper">
+
+<div class="message msg1">Luôn xinh đẹp 💕</div>
+<div class="message msg2">Luôn hạnh phúc 🌸</div>
+<div class="message msg3">Luôn rạng rỡ ✨</div>
+<div class="message msg4">Luôn được yêu thương 💗</div>
+
+<!-- YOUTUBE VIDEO -->
+<iframe
+  id="myVideo"
+  width="750"
+  height="420"
+  src="https://drive.google.com/file/d/14e0XBbljLfq-HAW8TRkZUNIulIgS52ws/preview?autoplay=1"
+  allow="autoplay"
+  allowfullscreen>
+</iframe>
+</div>
+
+<div class="side-gallery">
+<img id="rightImg" src="images/2.jpg">
+</div>
+
+</div>
+
+<div class="signature">12.7 with love 💌</div>
+
+<audio id="music" loop>
+<source src="thucgiac.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+const imageList=[];
+for(let i=1;i<=20;i++){
+imageList.push("images/"+i+".jpg");
+}
+
+let leftIndex=0;
+let rightIndex=1;
+
+function showVideo(){
+document.querySelector(".heart-btn").style.display="none";
+document.getElementById("videoBox").style.display="flex";
+document.querySelectorAll(".side-gallery").forEach(el=>el.style.display="block");
+
+const music=document.getElementById("music");
+music.volume=0.1;
+music.play().catch(()=>{});
+
+createHearts();
+startGallery();
+createFireworks();
+}
+
+/* HOA RƠI */
+setInterval(()=>{
+let f=document.createElement("div");
+f.className="falling-flower";
+f.innerHTML=bgFlowers[Math.floor(Math.random()*bgFlowers.length)];
+f.style.left=Math.random()*100+"%";
+f.style.fontSize=(25+Math.random()*25)+"px";
+f.style.animationDuration=(6+Math.random()*4)+"s";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),10000);
+},600);
+
+/* SLIDESHOW */
+function startGallery(){
+setInterval(()=>{
+leftImg.classList.add("fade-out");
+rightImg.classList.add("fade-out");
+
+setTimeout(()=>{
+leftIndex=(leftIndex+1)%imageList.length;
+rightIndex=(rightIndex+1)%imageList.length;
+
+leftImg.src=imageList[leftIndex];
+rightImg.src=imageList[rightIndex];
+
+leftImg.classList.remove("fade-out");
+rightImg.classList.remove("fade-out");
+},800);
+
+},3500);
+}
+
+/* TIM BAY */
+function createHearts(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),4000);
+},250);
+}
+
+/* PHÁO HOA */
+function createFireworks(){
+for(let i=0;i<60;i++){
+let fw=document.createElement("div");
+fw.className="firework";
+fw.style.left=window.innerWidth/2+"px";
+fw.style.top=window.innerHeight/2+"px";
+fw.style.background="hsl("+Math.random()*360+",100%,60%)";
+fw.style.setProperty("--x",(Math.random()-0.5)*500+"px");
+fw.style.setProperty("--y",(Math.random()-0.5)*500+"px");
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1000);
+}
+}
+
+</script>
+
+</body>
+</html>
